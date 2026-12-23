@@ -6,8 +6,8 @@
 | --- | --- | --- |
 | C · Station map | [stasiun.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/stasiun.elf) | Find `Rute salah.` in Strings. Which check rejects a four-letter route? |
 | Go · Ticket | [tiket.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/tiket.elf) | Find `TOPAKATI`. Which input position does the loop read first? |
-| Rust · Cargo | [muatan.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/muatan.elf) | Compare `KA-123` with `AK-123`. Which first two bytes does the program expect? |
-| Rust · Named build | [muatan-names.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/muatan-names.elf) | Compare `nm` output with the stripped Cargo build. |
+| Rust · Password | [muatan.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/muatan.elf) | Run it without a password. Which source file and line does the crash name? |
+| Rust · Named build | [muatan-names.elf](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/muatan-names.elf) | Compare `nm` output with the stripped Rust build. |
 | Android · Pati Pass | [PatiPass.apk](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/demo/PatiPass.apk) | Find the exact stamp count in JADX and predict the next stamp. |
 | Frida · Pati Pass | [Pati-Lab.zip](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/Pati-Lab.zip) | Extract the APK, `observe.js` and real captures. Which button redraws a pass without adding a stamp? |
 | Optional · A7 records | [RE-Lab.zip](https://raw.githubusercontent.com/arcvjs/smk-tunas-pati-rev-training/main/RE-Lab.zip) | Extract the whole archive. Open `A7/lab.html` and compare R0 with R1. |
@@ -18,7 +18,7 @@ Choose a candidate before running the file. Replace `?` with one character. The 
 
 - **Station:** `TUBS?` reaches station 8 before the last step. The columns U, T, S, B lead to 7, 9, 1, 0 respectively. Pick the direction that reaches station 9.
 - **Ticket:** `PATIKOT?` is missing the last character. The checker compares it with index 3 of `TOPAKATI`. Count from zero.
-- **Cargo:** `KA-47?` needs one digit. The last two digits must add up to 9 and all three must add up to 13.
+- **Password:** `strings muatan.elf | grep hello` finds only the first eight letters, `hello_ru`. The rest is a number in the checker. Open it in IDA, click the number and press **R**, then read it from the right.
 
 ## Start in IDA
 
@@ -37,11 +37,11 @@ chmod +x tiket.elf
 ./tiket.elf TOPAKATI
 
 chmod +x muatan.elf
-./muatan.elf KA-123
-./muatan.elf AK-123
+./muatan.elf
+./muatan.elf hello
 ```
 
-`Rute salah` means wrong route. `Tiket tidak cocok` means the ticket does not match. `Muatan tidak seimbang` means the cargo is unbalanced.
+`Rute salah` means wrong route. `Tiket tidak cocok` means the ticket does not match. `Password salah` means wrong password. `Masukkan password` means enter the password: the Rust program crashes on purpose when you run it without one.
 
 For each task, write down the input, the address or line that decides the result, and what you expect to happen if you change one character. Full solutions are optional.
 
@@ -55,7 +55,7 @@ redress source tiket.elf
 GoReSym -human tiket.elf
 ```
 
-For Cargo, use `nm` from binutils and [rustfilt](https://github.com/rust-lang/rustc-demangle/tree/main/crates/rustfilt). Compare the last two lines of commands. What does rustfilt need in order to work?
+For Rust, use `nm` from binutils and [rustfilt](https://github.com/rust-lang/rustc-demangle/tree/main/crates/rustfilt). Compare the last two lines of commands. What does rustfilt need in order to work?
 
 ```sh
 nm muatan.elf
